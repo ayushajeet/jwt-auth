@@ -1,0 +1,123 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #0a0a0f;
+  --surface: #12121a;
+  --surface2: #1a1a26;
+  --border: #2a2a3d;
+  --accent: #6c63ff;
+  --accent2: #ff6584;
+  --text: #e8e8f0;
+  --muted: #7878a0;
+  --success: #22c55e;
+  --error: #ef4444;
+  --radius: 12px;
+}
+
+body {
+  font-family: 'Syne', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+.mono { font-family: 'Space Mono', monospace; }
+
+/* ── Page Layout ── */
+.page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: radial-gradient(ellipse at 20% 50%, #1a0a3d22 0%, transparent 60%),
+              radial-gradient(ellipse at 80% 20%, #0a1a3d22 0%, transparent 60%),
+              var(--bg);
+}
+
+/* ── Auth Card ── */
+.card {
+  width: 100%;
+  max-width: 420px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 40px;
+  box-shadow: 0 25px 80px #00000080;
+}
+
+.card-header { text-align: center; margin-bottom: 28px; }
+.logo { font-size: 2.5rem; margin-bottom: 12px; }
+.card-header h1 { font-size: 1.6rem; font-weight: 800; margin-bottom: 4px; }
+.card-header p { color: var(--muted); font-size: 0.9rem; }
+
+/* ── Tabs ── */
+.tabs { display: flex; gap: 4px; background: var(--bg); border-radius: 10px; padding: 4px; margin-bottom: 24px; }
+.tab { flex: 1; padding: 8px; border: none; background: transparent; color: var(--muted); border-radius: 8px; cursor: pointer; font-family: 'Syne', sans-serif; font-size: 0.9rem; font-weight: 600; transition: all 0.2s; }
+.tab.active { background: var(--accent); color: #fff; }
+
+/* ── Form ── */
+.field { margin-bottom: 16px; }
+.field label { display: block; font-size: 0.82rem; font-weight: 700; color: var(--muted); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.05em; }
+.field input { width: 100%; padding: 12px 14px; background: var(--bg); border: 1px solid var(--border); border-radius: 10px; color: var(--text); font-family: 'Syne', sans-serif; font-size: 0.95rem; outline: none; transition: border-color 0.2s; }
+.field input:focus { border-color: var(--accent); }
+.field input::placeholder { color: var(--muted); }
+
+/* ── Buttons ── */
+.btn-primary { width: 100%; padding: 13px; background: var(--accent); color: #fff; border: none; border-radius: 10px; font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 700; cursor: pointer; margin-top: 8px; transition: opacity 0.2s, transform 0.1s; display: flex; align-items: center; justify-content: center; }
+.btn-primary:hover:not(:disabled) { opacity: 0.9; transform: translateY(-1px); }
+.btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.btn-logout { padding: 8px 16px; background: transparent; border: 1px solid var(--border); color: var(--muted); border-radius: 8px; font-family: 'Syne', sans-serif; font-size: 0.85rem; cursor: pointer; transition: all 0.2s; }
+.btn-logout:hover { border-color: var(--error); color: var(--error); }
+
+/* ── Alerts ── */
+.alert { padding: 10px 14px; border-radius: 8px; font-size: 0.88rem; margin-bottom: 16px; }
+.alert.error { background: #ef444420; border: 1px solid #ef444440; color: var(--error); }
+.alert.success { background: #22c55e20; border: 1px solid #22c55e40; color: var(--success); }
+
+/* ── Spinner ── */
+.spinner { width: 18px; height: 18px; border: 2px solid #ffffff40; border-top-color: #fff; border-radius: 50%; animation: spin 0.7s linear infinite; display: inline-block; }
+.spinner.big { width: 36px; height: 36px; border-width: 3px; border-top-color: var(--accent); }
+@keyframes spin { to { transform: rotate(360deg); } }
+.center { display: flex; justify-content: center; padding: 60px; }
+
+/* ── Dashboard ── */
+.dashboard { width: 100%; max-width: 800px; }
+
+.dash-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 32px; }
+.dash-header > div:first-child { display: flex; align-items: center; gap: 10px; }
+.dash-header h1 { font-size: 1.4rem; font-weight: 800; }
+.user-info { display: flex; align-items: center; gap: 12px; }
+
+.avatar { width: 36px; height: 36px; background: var(--accent); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1rem; }
+
+/* ── Welcome ── */
+.welcome-banner { background: linear-gradient(135deg, var(--accent)22, var(--accent2)11); border: 1px solid var(--accent)44; border-radius: var(--radius); padding: 28px; margin-bottom: 24px; }
+.welcome-banner h2 { font-size: 1.4rem; font-weight: 800; margin-bottom: 6px; }
+.welcome-banner p { color: var(--muted); }
+
+/* ── Stats Grid ── */
+.stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 24px; }
+.stat-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; }
+.stat-icon { font-size: 1.4rem; margin-bottom: 10px; }
+.stat-label { font-size: 0.75rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 4px; }
+.stat-value { font-size: 0.9rem; font-weight: 600; word-break: break-all; }
+
+/* ── Token Section ── */
+.token-section { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; margin-bottom: 24px; }
+.token-section h3 { font-size: 1rem; font-weight: 800; margin-bottom: 6px; }
+.token-hint { color: var(--muted); font-size: 0.82rem; margin-bottom: 14px; }
+.token-box { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 14px; font-size: 0.72rem; color: var(--accent); word-break: break-all; line-height: 1.6; }
+
+/* ── Flow Section ── */
+.flow-section { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; }
+.flow-section h3 { font-size: 1rem; font-weight: 800; margin-bottom: 16px; }
+.flow { display: flex; flex-direction: column; gap: 10px; }
+.flow-step { display: flex; align-items: center; gap: 14px; }
+.step-num { width: 28px; height: 28px; background: var(--accent)33; border: 1px solid var(--accent)66; color: var(--accent); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.78rem; font-weight: 800; flex-shrink: 0; }
+
+@media (max-width: 500px) {
+  .stats-grid { grid-template-columns: 1fr; }
+  .dash-header { flex-direction: column; gap: 16px; }
+}
